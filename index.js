@@ -7,12 +7,14 @@ const foodModel = require('./Schemas/foodSchema')
 const trackModel = require('./Schemas/trackSchema')
 const helmet = require('helmet')
 const limiter = require('express-rate-limit')
+const cors = require('cors')
 require('dotenv').config();
 
 //Creating A server
 const app = express()
 app.use(express.json())
 app.use(helmet())
+app.use(cors())
 const ratelimit = limiter.rateLimit({
     windowMs:5*60*1000,
     limit:5,
@@ -189,6 +191,18 @@ app.get('/users',middleware,AuthMiddleware,async(req,res)=>{
     catch(err){
         res.status(500).send({"message":"Server Failed to Load"})
         console.log(err)
+    }
+})
+
+app.post('/addnewfood',middleware,AuthMiddleware,async (req,res)=>{
+    let userData = req.body;
+    try{
+        await foodModel.create(userData)
+        res.status(201).send({"message":"Food item added"})
+    }
+    catch(err){
+          console.log(err)
+        res.status(500).send({ "message": "Server failed to load" })
     }
 })
 
