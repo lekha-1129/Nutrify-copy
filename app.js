@@ -9,6 +9,7 @@ const trackRoutes = require('./routes/trackRoutes')
 
 //creating server
 const app = express()
+app.set('trust proxy', 1);
 
 //applying middleware and security to all routes
 app.use(express.json())
